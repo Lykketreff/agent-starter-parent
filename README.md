@@ -21,6 +21,11 @@
 | `io.agentscope:agentscope-extensions-model-*` | `${agentscope.version}` = `2.0.5` |
 | `io.agentscope:agentscope-extensions-rag-simple` | `${agentscope.version}` = `2.0.5` |
 | `io.agentscope:agentscope-extensions-jev` | `${agentscope.version}` = `2.0.5` |
+| `io.agentscope:agentscope-extensions-redis` | `${agentscope.version}` = `2.0.5` |
+| `io.agentscope:agentscope-extensions-mysql` | `${agentscope.version}` = `2.0.5` |
+| `io.agentscope:agentscope-extensions-postgresql` | `${agentscope.version}` = `2.0.5` |
+| `io.agentscope:agentscope-extensions-mongodb` | `${agentscope.version}` = `2.0.5` |
+| `io.agentscope:agentscope-extensions-mem0` | `${agentscope.version}` = `2.0.5` |
 | `io.github.loongmain:chat-model-router` | `${chat-model-router.version}` |
 | `io.github.loongmain:embedding-rerank-router` | `${embedding-rerank-router.version}` |
 | `io.github.loongmain:decision-model-router` | `${decision-model-router.version}` |
