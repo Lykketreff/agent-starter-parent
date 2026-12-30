@@ -9,9 +9,6 @@
 它不是聚合工程。`chat-model-router` 等子 Starter 是 **独立项目**，以本 POM 作为 Maven parent，
 但不会被本项目的 `<modules>` 一起构建。
 
-当前版本为 `0.1.0-SNAPSHOT`，用于先发布到 Central Portal 的 snapshot 仓库进行联调验证；
-验证通过后再改为 `0.1.0` 正式发布。
-
 ## 管理的内容
 
 | 坐标 | 版本来源 |
@@ -26,29 +23,25 @@
 | `io.agentscope:agentscope-extensions-postgresql` | `${agentscope.version}` = `2.0.5` |
 | `io.agentscope:agentscope-extensions-mongodb` | `${agentscope.version}` = `2.0.5` |
 | `io.agentscope:agentscope-extensions-mem0` | `${agentscope.version}` = `2.0.5` |
-| `io.github.loongmain:chat-model-router` | `${chat-model-router.version}` |
-| `io.github.loongmain:embedding-rerank-router` | `${embedding-rerank-router.version}` |
-| `io.github.loongmain:decision-model-router` | `${decision-model-router.version}` |
-| `io.github.loongmain:react-agent` | `${react-agent.version}` |
+| `io.github.lykketreff:chat-model-router` | `${chat-model-router.version}` |
+| `io.github.lykketreff:embedding-rerank-router` | `${embedding-rerank-router.version}` |
+| `io.github.lykketreff:decision-model-router` | `${decision-model-router.version}` |
+| `io.github.lykketreff:react-agent` | `${react-agent.version}` |
 
 子 Starter 只声明依赖坐标，不写版本号；依赖版本统一由本 POM 的 `dependencyManagement` 管理。
 新增子 Starter 时，在 `<properties>` 中增加其发版版本属性，并在 `dependencyManagement` 中增加对应坐标。
 
 ## 配置前缀
 
-所有依赖方配置统一以 `loongmain` 开头：
+所有依赖方配置统一以 `lykke` 开头：
 
 ```text
-loongmain.model-router.chat.*
-loongmain.model-router.embedding.*
-loongmain.model-router.rerank.*
-loongmain.model-router.decision.*
-loongmain.agent.*
+lykke.model-router.chat.*
+lykke.model-router.embedding.*
+lykke.model-router.rerank.*
+lykke.model-router.decision.*
+lykke.agent.*
 ```
-
-例如原来的 `model-router.chat.*` 改为 `loongmain.model-router.chat.*`，原来的
-`loong-agent.*` 改为 `loongmain.agent.*`。`react-agent` 的配置根节点是
-`loongmain.agent`。
 
 ## 作为 Maven parent 使用
 
@@ -63,9 +56,9 @@ mvn -f agent-starter-parent/pom.xml clean install -Dgpg.skip=true
 
 ```xml
 <parent>
-    <groupId>io.github.loongmain</groupId>
+    <groupId>io.github.lykketreff</groupId>
     <artifactId>agent-starter-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.1</version>
     <relativePath>../agent-starter-parent/pom.xml</relativePath>
 </parent>
 ```
@@ -84,9 +77,9 @@ mvn -f agent-starter-parent/pom.xml clean install -Dgpg.skip=true
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>io.github.loongmain</groupId>
+            <groupId>io.github.lykketreff</groupId>
             <artifactId>agent-starter-parent</artifactId>
-            <version>0.1.0-SNAPSHOT</version>
+            <version>0.1.1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -98,14 +91,14 @@ mvn -f agent-starter-parent/pom.xml clean install -Dgpg.skip=true
 
 ```xml
 <dependency>
-    <groupId>io.github.loongmain</groupId>
+    <groupId>io.github.lykketreff</groupId>
     <artifactId>chat-model-router</artifactId>
 </dependency>
 ```
 
 ## 使用 Central Portal Snapshot 验证
 
-`io.github.loongmain` namespace 开启 SNAPSHOT 支持后，将父项目和子项目都改为
+`io.github.lykketreff` namespace 开启 SNAPSHOT 支持后，将父项目和子项目都改为
 `0.1.0-SNAPSHOT` 并执行 `clean deploy`，`central-publishing-maven-plugin:0.12.0`
 会自动把构件上传到 Central Portal 的 snapshot 仓库，不需要额外配置 `distributionManagement`。
 
@@ -153,14 +146,14 @@ snapshot 可以重复覆盖，Central 会清理长期未更新的旧 snapshot（
 
 父 POM 已经配置：
 
-- `io.github.loongmain` namespace 与 Apache-2.0 元数据；
+- `io.github.lykketreff` namespace 与 Apache-2.0 元数据；
 - `maven-gpg-plugin`，在 `verify` 阶段签名；
 - `central-publishing-maven-plugin`，`publishingServerId=central`、自动发布并等待发布完成；
 - source/javadoc 插件的版本管理（子项目负责生成对应构件）。
 
 发布前请确认：
 
-1. Central Portal 中 `io.github.loongmain` 已完成 namespace 验证；
+1. Central Portal 中 `io.github.lykketreff` 已完成 namespace 验证；
 2. Maven 的 `settings.xml`（用户级或全局）中已配置 server id 为 `central` 的 Portal User Token；
 3. 本机已安装 GPG，已生成密钥，并将公钥发布到 `keyserver.ubuntu.com`；
 4. IDEA 使用的 Maven 与 `settings.xml` 是同一份，能读取到 `central` server 和 GPG 密钥。

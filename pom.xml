@@ -11,7 +11,7 @@
 
     <name>agent-starter-parent</name>
     <description>Parent and dependency management for model-router and agent starters</description>
-    <url>https://github.com/loongmain/agent-starter-parent</url>
+    <url>https://github.com/lykketreff/agent-starter-parent</url>
 
     <licenses>
         <license>
@@ -30,9 +30,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/loongmain/agent-starter-parent.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/loongmain/agent-starter-parent.git</developerConnection>
-        <url>https://github.com/loongmain/agent-starter-parent</url>
+        <connection>scm:git:https://github.com/lykketreff/agent-starter-parent.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/lykketreff/agent-starter-parent.git</developerConnection>
+        <url>https://github.com/lykketreff/agent-starter-parent</url>
     </scm>
 
     <!--
@@ -146,22 +146,22 @@
 
             <!-- Child starter release coordinates -->
             <dependency>
-                <groupId>io.github.loongmain</groupId>
+                <groupId>io.github.lykketreff</groupId>
                 <artifactId>chat-model-router</artifactId>
                 <version>${chat-model-router.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.loongmain</groupId>
+                <groupId>io.github.lykketreff</groupId>
                 <artifactId>embedding-rerank-router</artifactId>
                 <version>${embedding-rerank-router.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.loongmain</groupId>
+                <groupId>io.github.lykketreff</groupId>
                 <artifactId>decision-model-router</artifactId>
                 <version>${decision-model-router.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.github.loongmain</groupId>
+                <groupId>io.github.lykketreff</groupId>
                 <artifactId>react-agent</artifactId>
                 <version>${react-agent.version}</version>
             </dependency>
